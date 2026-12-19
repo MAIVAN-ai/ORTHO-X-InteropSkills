@@ -1,0 +1,19 @@
+test_adapter_denial_and_unknown (test_reference.RouteTests.test_adapter_denial_and_unknown) ... ok
+test_adapter_next (test_reference.RouteTests.test_adapter_next) ... ok
+test_context_bootstrap (test_reference.RouteTests.test_context_bootstrap) ... ok
+test_context_requires_binding (test_reference.RouteTests.test_context_requires_binding) ... ok
+test_contract_enums_match (test_reference.RouteTests.test_contract_enums_match) ... ok
+test_default_block (test_reference.RouteTests.test_default_block) ... ok
+test_draft_local (test_reference.RouteTests.test_draft_local) ... ok
+test_fail_closed (test_reference.RouteTests.test_fail_closed) ... ok
+test_native_denial_and_unknown (test_reference.RouteTests.test_native_denial_and_unknown) ... ok
+test_native_first (test_reference.RouteTests.test_native_first) ... ok
+test_no_vcu_approval (test_reference.RouteTests.test_no_vcu_approval) ... ok
+test_registry_and_skills_match (test_reference.RouteTests.test_registry_and_skills_match) ... ok
+test_unknown_operation (test_reference.RouteTests.test_unknown_operation) ... ok
+test_vcu_last (test_reference.RouteTests.test_vcu_last) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.001s
+
+OK

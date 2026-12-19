@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "test_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "operation_id": {
+      "enum": [
+        "verify-patient-context",
+        "retrieve-patient-demographics",
+        "retrieve-admission-report",
+        "retrieve-imaging-report",
+        "retrieve-laboratory-results",
+        "retrieve-anaesthesia-report",
+        "retrieve-operative-report",
+        "retrieve-discharge-summary",
+        "prepare-mdt-input-bundle",
+        "prepare-registry-draft"
+      ]
+    },
+    "operation_version": {
+      "const": "0.1.0"
+    },
+    "environment_fingerprint": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "fixture_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "expected_status": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "actual_status": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "expected_route": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "actual_route": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "gold_reference": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "discrepancies": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "uniqueItems": true,
+      "maxItems": 100
+    },
+    "passed": {
+      "type": "boolean"
+    },
+    "elapsed_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "reviewer_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "test_id",
+    "operation_id",
+    "operation_version",
+    "environment_fingerprint",
+    "fixture_ref",
+    "expected_status",
+    "actual_status",
+    "expected_route",
+    "actual_route",
+    "gold_reference",
+    "discrepancies",
+    "passed",
+    "timestamp"
+  ]
+}

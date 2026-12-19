@@ -1,0 +1,142 @@
+{
+  "version": "0.1.0",
+  "environment": "synthetic-only",
+  "operations": [
+    {
+      "operation_id": "verify-patient-context",
+      "version": "0.1.0",
+      "risk_class": "context",
+      "allowed_routes": [
+        "native",
+        "approved-adapter",
+        "computer-use"
+      ],
+      "output_kind": "identity",
+      "write_to_source": false,
+      "status": "proposed",
+      "review_required": false
+    },
+    {
+      "operation_id": "retrieve-patient-demographics",
+      "version": "0.1.0",
+      "risk_class": "read",
+      "allowed_routes": [
+        "native",
+        "approved-adapter",
+        "computer-use"
+      ],
+      "output_kind": "demographics",
+      "write_to_source": false,
+      "status": "proposed",
+      "review_required": false
+    },
+    {
+      "operation_id": "retrieve-admission-report",
+      "version": "0.1.0",
+      "risk_class": "read",
+      "allowed_routes": [
+        "native",
+        "approved-adapter",
+        "computer-use"
+      ],
+      "output_kind": "admission-report",
+      "write_to_source": false,
+      "status": "proposed",
+      "review_required": false
+    },
+    {
+      "operation_id": "retrieve-imaging-report",
+      "version": "0.1.0",
+      "risk_class": "read",
+      "allowed_routes": [
+        "native",
+        "approved-adapter",
+        "computer-use"
+      ],
+      "output_kind": "imaging-report",
+      "write_to_source": false,
+      "status": "proposed",
+      "review_required": false
+    },
+    {
+      "operation_id": "retrieve-laboratory-results",
+      "version": "0.1.0",
+      "risk_class": "read",
+      "allowed_routes": [
+        "native",
+        "approved-adapter",
+        "computer-use"
+      ],
+      "output_kind": "laboratory-results",
+      "write_to_source": false,
+      "status": "proposed",
+      "review_required": false
+    },
+    {
+      "operation_id": "retrieve-anaesthesia-report",
+      "version": "0.1.0",
+      "risk_class": "read",
+      "allowed_routes": [
+        "native",
+        "approved-adapter",
+        "computer-use"
+      ],
+      "output_kind": "anaesthesia-report",
+      "write_to_source": false,
+      "status": "proposed",
+      "review_required": false
+    },
+    {
+      "operation_id": "retrieve-operative-report",
+      "version": "0.1.0",
+      "risk_class": "read",
+      "allowed_routes": [
+        "native",
+        "approved-adapter",
+        "computer-use"
+      ],
+      "output_kind": "operative-report",
+      "write_to_source": false,
+      "status": "proposed",
+      "review_required": false
+    },
+    {
+      "operation_id": "retrieve-discharge-summary",
+      "version": "0.1.0",
+      "risk_class": "read",
+      "allowed_routes": [
+        "native",
+        "approved-adapter",
+        "computer-use"
+      ],
+      "output_kind": "discharge-summary",
+      "write_to_source": false,
+      "status": "proposed",
+      "review_required": false
+    },
+    {
+      "operation_id": "prepare-mdt-input-bundle",
+      "version": "0.1.0",
+      "risk_class": "derive",
+      "allowed_routes": [
+        "local"
+      ],
+      "output_kind": "mdt-input-bundle",
+      "write_to_source": false,
+      "status": "proposed",
+      "review_required": true
+    },
+    {
+      "operation_id": "prepare-registry-draft",
+      "version": "0.1.0",
+      "risk_class": "derive",
+      "allowed_routes": [
+        "local"
+      ],
+      "output_kind": "registry-draft",
+      "write_to_source": false,
+      "status": "proposed",
+      "review_required": true
+    }
+  ]
+}

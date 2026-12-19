@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "result",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "operation_id": {
+      "enum": [
+        "verify-patient-context",
+        "retrieve-patient-demographics",
+        "retrieve-admission-report",
+        "retrieve-imaging-report",
+        "retrieve-laboratory-results",
+        "retrieve-anaesthesia-report",
+        "retrieve-operative-report",
+        "retrieve-discharge-summary",
+        "prepare-mdt-input-bundle",
+        "prepare-registry-draft"
+      ]
+    },
+    "operation_version": {
+      "const": "0.1.0"
+    },
+    "case_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "kind": {
+      "enum": [
+        "identity",
+        "demographics",
+        "admission-report",
+        "imaging-report",
+        "laboratory-results",
+        "anaesthesia-report",
+        "operative-report",
+        "discharge-summary",
+        "mdt-input-bundle",
+        "registry-draft"
+      ]
+    },
+    "status": {
+      "enum": [
+        "verified",
+        "partial",
+        "not-found",
+        "blocked",
+        "needs-review",
+        "failed"
+      ]
+    },
+    "route": {
+      "enum": [
+        "native",
+        "approved-adapter",
+        "computer-use",
+        "local",
+        "none"
+      ]
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "uniqueItems": true,
+      "maxItems": 100
+    },
+    "missing_fields": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "uniqueItems": true,
+      "maxItems": 100
+    },
+    "verification_evidence_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "audit_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "review_required": {
+      "type": "boolean"
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "uniqueItems": true,
+      "maxItems": 100
+    }
+  },
+  "required": [
+    "operation_id",
+    "operation_version",
+    "case_ref",
+    "correlation_id",
+    "kind",
+    "status",
+    "route",
+    "source_refs",
+    "missing_fields",
+    "audit_ref",
+    "review_required",
+    "reason_codes"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "verified"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "verification_evidence_ref"
+        ],
+        "properties": {
+          "route": {
+            "not": {
+              "const": "none"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation_id": {
+            "enum": [
+              "prepare-mdt-input-bundle",
+              "prepare-registry-draft"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "review_required": {
+            "const": true
+          },
+          "route": {
+            "enum": [
+              "local",
+              "none"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

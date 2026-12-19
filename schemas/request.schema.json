@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "request",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "operation_id": {
+      "enum": [
+        "verify-patient-context",
+        "retrieve-patient-demographics",
+        "retrieve-admission-report",
+        "retrieve-imaging-report",
+        "retrieve-laboratory-results",
+        "retrieve-anaesthesia-report",
+        "retrieve-operative-report",
+        "retrieve-discharge-summary",
+        "prepare-mdt-input-bundle",
+        "prepare-registry-draft"
+      ]
+    },
+    "operation_version": {
+      "const": "0.1.0"
+    },
+    "case_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "scope": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "uniqueItems": true,
+      "maxItems": 100
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "case_binding_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "verification_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    }
+  },
+  "required": [
+    "operation_id",
+    "operation_version",
+    "case_ref",
+    "purpose",
+    "scope",
+    "correlation_id",
+    "case_binding_ref"
+  ]
+}
