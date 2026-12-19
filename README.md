@@ -41,16 +41,23 @@ Python 3.10+ with no dependencies for the unit tests. Run from repository root:
 
 The tests check a pure policy example, catalogue consistency and static skill structure. They do not operate an EHR, MCP server or computer-use agent.
 
-## GitHub
-Create a repository such as MAIVAN-ai/ORTHO-X-InteropSkills; choose visibility and license intentionally. Upload the contents of this folder, not only the ZIP. Alternatively from this folder after creating an empty repository:
+## License
 
-    git init -b main
-    git add .
-    git commit -m "Add proposed ORTHO-X InteropSkills v0.1.0"
-    git remote add origin https://github.com/MAIVAN-ai/ORTHO-X-InteropSkills.git
-    git push -u origin main
+ORTHO-X InteropSkills is released under the GNU Affero General Public License v3.0 (AGPL-3.0). See the LICENSE file for the full licence terms.
 
-Adjust the remote to the repository you actually create. No licence is assigned pending MAIVAN's IP/distribution decision. No third-party clinical reference material is reproduced.
+The repository is intended to promote transparent, collaborative and model-independent development of governed interoperability operations for agentic healthcare.
+
+The licence applies to the repository materials for which MAIVAN.ai holds the necessary licensing rights, including skill definitions, documentation, schemas, reference implementations and synthetic validation scenarios.
+
+It does not grant rights to third-party clinical intellectual property, patient data, clinical images, hospital records, registry data, proprietary validation datasets, trademarks or separately licensed MAIVAN.ai enterprise components.
+
+This repository contains research and development specifications and a synthetic-only reference implementation. It is not a clinically validated medical device or a production-ready hospital integration system.
+
+Clinical deployment requires independent validation, appropriate authorisation, data governance, security assessment and compliance with applicable regulatory requirements.
+
+Alternative commercial licensing arrangements may be available upon agreement with MAIVAN.ai PBC · Bluenaut Matching Services AG.
+
+Copyright © 2026 MAIVAN.ai PBC · Bluenaut Matching Services AG.
 
 ## Safety
 No real patient data or credentials in the repo. No clinical decisions, live writes, orders or submissions. Actual healthcare deployment requires independent engineering, security, privacy, clinical validation and applicable regulatory assessment. Skills are guidance, not an enforcement boundary.
