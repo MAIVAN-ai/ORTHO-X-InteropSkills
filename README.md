@@ -62,4 +62,6 @@ Copyright © 2026 MAIVAN.ai PBC · Bluenaut Matching Services AG.
 ## Safety
 No real patient data or credentials in the repo. No clinical decisions, live writes, orders or submissions. Actual healthcare deployment requires independent engineering, security, privacy, clinical validation and applicable regulatory assessment. Skills are guidance, not an enforcement boundary.
 
-Context: https://maivan.ai/ortho-x-orthoflow-guiding-the-agentic-orthopaedic-patient-journey/
+Context: 
+https://maivan.ai/2026/12/19/from-interoperable-to-agentic-hospitals-validated-computer-use-as-a-new-frontier-in-surgical-intelligence/
+https://maivan.ai/ortho-x-orthoflow-guiding-the-agentic-orthopaedic-patient-journey/
